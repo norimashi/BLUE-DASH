@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061455">
+  <title>BLUE DASH ｜ ブルーアーカイブ 二次創作リズムゲーム</title>
+  <meta name="description" content="ModRetro Chromatic/ゲームボーイカラー互換機向けリズムゲーム。全9曲をブラウザで遊べるほか、GBC用ROMもダウンロードできます。">
+  <meta property="og:title" content="BLUE DASH ｜ ブルーアーカイブ 二次創作リズムゲーム">
+  <meta property="og:description" content="ModRetro Chromatic/ゲームボーイカラー互換機向けリズムゲーム。全9曲をブラウザで遊べるほか、GBC用ROMもダウンロードできます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://norimashi.github.io/BLUE-DASH/">
+  <meta property="og:image" content="https://norimashi.github.io/BLUE-DASH/assets/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="サンクトゥムタワーを背景にしたBLUE DASHのロゴ、ゲーム開発部の4人とアリスがEXスキルを放つプレイ画面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BLUE DASH ｜ ブルーアーカイブ 二次創作リズムゲーム">
+  <meta name="twitter:description" content="ModRetro Chromatic/ゲームボーイカラー互換機向けリズムゲーム。全9曲をブラウザで遊べるほか、GBC用ROMもダウンロードできます。">
+  <meta name="twitter:image" content="https://norimashi.github.io/BLUE-DASH/assets/ogp.png">
+  <meta name="twitter:image:alt" content="サンクトゥムタワーを背景にしたBLUE DASHのロゴ、ゲーム開発部の4人とアリスがEXスキルを放つプレイ画面">
+  <link rel="canonical" href="https://norimashi.github.io/BLUE-DASH/">
+  <link rel="icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./binjgb/binjgb.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 11 10"><path fill="#ff297c" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/><path fill="#ff99c7" d="M2 1h2v1H2v2H1V2h1z"/><path fill="#d7055d" d="M5 8h1V7h1V6h1V5h1V4h2v1h-1v1H9v1H8v1H7v1H6v1H5z"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 20"><path d="M4 2h6v2h4V2h6v2h2v5h2v9h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V9h2V4h2zM6 6v2H4v2h2v2h2v-2h2V8H8V6zm12 0v2h2V6zm-4 4v2h2v-2z" fill-rule="evenodd"/></symbol>
+    <symbol id="music" viewBox="0 0 20 20"><path d="M6 3h6V2h5V1h2v13h-1v2h-2v1h-4v-1h-1v-3h1v-1h2v-1h3V6l-9 1v9H7v2H5v1H1v-1H0v-3h1v-1h2v-1h3z"/></symbol>
+    <symbol id="info" viewBox="0 0 20 20"><path d="M5 0h10v2h3v3h2v10h-2v3h-3v2H5v-2H2v-3H0V5h2V2h3zm0 2v2H4v1H2v10h2v1h1v2h10v-2h1v-1h2V5h-2V4h-1V2zM9 4h2v2H9zM7 8h4v6h2v2H7v-2h2v-4H7z" fill-rule="evenodd"/></symbol>
+    <symbol id="triangle" viewBox="0 0 18 20"><path d="M1 0h3v2h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4v2H1z"/></symbol>
+    <symbol id="get" viewBox="0 0 20 20"><path d="M8 0h4v7h5v2h-2v2h-2v2h-2v2H9v-2H7v-2H5V9H3V7h5zM0 13h3v4h14v-4h3v7H0z"/></symbol>
+    <symbol id="close" viewBox="0 0 16 16"><path d="M1 0h2v2h2v2h2v2h2V4h2V2h2V0h2v1h1v2h-2v2h-2v2h-2v2h2v2h2v2h2v2h-1v1h-2v-2h-2v-2H9v-2H7v2H5v2H3v2H1v-1H0v-2h2v-2h2V9h2V7H4V5H2V3H0V1h1z"/></symbol>
+    <symbol id="full" viewBox="0 0 20 20"><path d="M0 0h8v3H3v5H0zm12 0h8v8h-3V3h-5zM0 12h3v5h5v3H0zm17 0h3v8h-8v-3h5z"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 20"><path d="M0 7h4V5h2V3h2V1h3v18H8v-2H6v-2H4v-2H0zM14 6h2v2h2v4h-2v2h-2zM18 2h2v2h2v3h2v6h-2v3h-2v2h-2v-3h2V5h-2z"/></symbol>
+    <symbol id="pause" viewBox="0 0 16 16"><path d="M1 0h5v16H1zm9 0h5v16h-5z"/></symbol>
+  </svg>
+  <main class="scene">
+    <header>
+      <div class="brand"><span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>BLUE ARCHIVE FAN GAME</div>
+      <nav aria-label="ゲームガイド">
+        <button data-open="guide"><svg><use href="#pad"/></svg>遊び方</button>
+        <button data-open="tracks"><svg><use href="#music"/></svg>収録曲</button>
+        <button data-open="about"><svg><use href="#info"/></svg>ゲーム情報</button>
+      </nav>
+    </header>
+    <section class="hero">
+      <h1><img src="./assets/logo.svg" alt="BLUE DASH" width="516" height="220"></h1>
+      <p><span>ModRetro Chromatic/</span><wbr>ゲームボーイカラー互換機向けリズムゲーム</p>
+      <div class="actions">
+        <button class="action play" id="play"><svg><use href="#triangle"/></svg><span id="play-text">ブラウザで遊ぶ</span></button>
+        <a class="action download" id="rom" href="./BlueDash.gbc" download="BlueDash.gbc"><svg><use href="#get"/></svg>ROMをダウンロード</a>
+      </div>
+      <div class="detail"><span id="version">Ver. 1.0.0</span> <i></i> BlueDash.gbc <i></i> 512 KiB</div>
+      <script>
+        if (location.protocol === 'file:') {
+          document.getElementById('play').onclick = () => alert('ブラウザ版はHTTPで起動します。ローカルでは Preview.cmd を使ってください。');
+        }
+      </script>
+      <noscript>ブラウザ版にはJavaScriptが必要です。</noscript>
+    </section>
+    <div class="party" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </main>
+
+  <dialog class="panel" id="guide" aria-labelledby="guide-title">
+    <div class="bar"><h2 id="guide-title"><svg><use href="#pad"/></svg>遊び方</h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button></div>
+    <div class="content guide-grid">
+      <figure class="gallery" aria-label="ゲーム画面">
+        <img id="screenshot" src="./assets/play.png" width="160" height="144" alt="アリスが上下2レーンの敵にタイミングを合わせて攻撃する画面">
+        <figcaption>
+          <button id="previous-shot" aria-label="前の画像"><svg><use href="#triangle"/></svg></button>
+          <span aria-live="polite" aria-atomic="true"><b id="shot-name">演奏</b> <small id="shot-count">3 / 5</small></span>
+          <button id="next-shot" aria-label="次の画像"><svg><use href="#triangle"/></svg></button>
+        </figcaption>
+        <div class="thumbnails" role="group" aria-label="スクリーンショットを選択">
+          <button aria-label="キャラ選択" aria-pressed="false"><img src="./assets/character.png" alt="ゲーム開発部の4人からアリスを選択した画面"></button>
+          <button aria-label="選曲" aria-pressed="false"><img src="./assets/song.png" alt="SAKURA PUNCHのNORMALを選んだ選曲画面"></button>
+          <button aria-label="演奏" aria-pressed="true"><img src="./assets/play.png" alt="アリスが上下2レーンの敵にタイミングを合わせて攻撃する画面"></button>
+          <button aria-label="EXスキル" aria-pressed="false"><img src="./assets/skill.png" alt="アリスのEXスキルでレーンに光線が走る場面"></button>
+          <button aria-label="リザルト" aria-pressed="false"><img src="./assets/result.png" alt="SAKURA PUNCHをクリアした後のスコアとランク"></button>
+        </div>
+      </figure>
+      <div class="instructions">
+        <p>十字キーでキャラを選び、Aで決定。次に上下で曲、左右で難易度を選び、Aでスタート！</p>
+        <table>
+          <thead><tr><th>操作</th><th>本体・タッチ</th><th>キーボード</th></tr></thead>
+          <tbody>
+            <tr><td>上レーン</td><td>十字キー全方向</td><td>矢印キー</td></tr>
+            <tr><td>下レーン</td><td>A / B</td><td>X / Z</td></tr>
+            <tr><td>決定 / 戻る</td><td>A / B</td><td>X / Z</td></tr>
+            <tr><td>EXスキル</td><td>SELECT</td><td>Space</td></tr>
+            <tr><td>一時停止</td><td>START</td><td>Enter</td></tr>
+          </tbody>
+        </table>
+        <p>敵が白い輪に重なる瞬間に、レーンに合わせて押そう。上下に敵が来たら同時押し。帯のついた敵は最後まで長押し。ゲージが満タンになったらSELECTでEXスキルを発動できます。</p>
+        <h3>曲やタイミングを変えるには</h3>
+        <p>選曲中にSELECTでオプションを開き、CHARTで譜面を、OFFSETで判定のずれを調整できます。Bで閉じます。演奏中はSTARTで一時停止し、SELECTで選曲に戻れます。</p>
+        <p>手動プレイでクリアしたベストスコアとランクはこのブラウザに保存されます。サイトデータを消すと記録も消えます。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="panel" id="tracks" aria-labelledby="tracks-title">
+    <div class="bar"><h2 id="tracks-title"><svg><use href="#music"/></svg>収録曲</h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button></div>
+    <div class="content"><p>全9曲。各曲にORIGINALとARRANGEの2種類の譜面、4段階の難易度を収録。</p>
+      <ol class="list">
+        <li><img src="./assets/sakura_punch.png" alt="">SAKURA PUNCH<small>128 BPM</small></li>
+        <li><img src="./assets/unwelcome_school.png" alt="">Unwelcome School<small>180 BPM</small></li>
+        <li><img src="./assets/re_aoharu.png" alt="">RE Aoharu<small>180 BPM</small></li>
+        <li><img src="./assets/luminous_memory.png" alt="">Luminous Memory<small>100 BPM</small></li>
+        <li><img src="./assets/encountered_pv.png" alt="">Encountered (PV)<small>185 BPM</small></li>
+        <li><img src="./assets/usagi_flap.png" alt="">Usagi Flap<small>170 BPM</small></li>
+        <li><img src="./assets/pixel_time.png" alt="">Pixel Time<small>120 BPM</small></li>
+        <li><img src="./assets/let_me_go_seaside.png" alt="">Let me go Seaside<small>134 BPM</small></li>
+        <li><img src="./assets/someday_certainly.png" alt="">Someday Certainly<small>153 BPM</small></li>
+      </ol>
+    </div>
+  </dialog>
+  <dialog class="panel" id="about" aria-labelledby="about-title">
+    <div class="bar"><h2 id="about-title"><svg><use href="#info"/></svg>ゲーム情報 <small id="about-version"></small></h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button></div>
+    <div class="content">
+      <p>BLUE DASHは『ブルーアーカイブ』の非公式二次創作リズムゲームです。原作の楽曲をゲームボーイカラーの4つの音でアレンジしました。公式各社とは関係ありません。</p>
+      <h3>Chromatic・エミュレーターで遊ぶ</h3>
+      <p><a href="./BlueDash.gbc" download="BlueDash.gbc">BlueDash.gbc をダウンロード</a>して、GBC対応エミュレーターで開くか、Chromaticで利用できるフラッシュカートに入れてください。GBC専用、MBC5、ROM 512 KiB、セーブRAM 8 KiBです。</p>
+      <h3>ブラウザのセーブ</h3>
+      <p>ブラウザ版も同じROMを使用します。ブラウザの記録をエミュレーターへ移すときは、先にエミュレーターを閉じ、元のセーブをバックアップしてから、新しいファイルを保存先に置いてください。自動同期はありません。</p>
+      <button class="save" id="export" disabled><svg><use href="#get"/></svg>BlueDash.sav を保存</button>
+      <p id="save-info" role="status"></p>
+      <h3>クレジット</h3>
+      <p>原作・原曲　ブルーアーカイブ -Blue Archive-<br>© NEXON Games Co., Ltd. / Yostar, Inc.<br>ブラウザ版　<a href="https://github.com/binji/binjgb" target="_blank" rel="noopener noreferrer">binjgb</a> © 2016 Ben Smith · <a href="./binjgb/LICENSE.txt" target="_blank" rel="noopener">MIT License</a></p>
+    </div>
+  </dialog>
+
+  <dialog id="player" aria-label="BLUE DASH ブラウザ版">
+    <div class="console">
+      <div class="bar tools">
+        <button id="leave"><svg><use href="#close"/></svg>タイトルへ</button>
+        <button data-open="guide" title="遊び方" aria-label="遊び方"><svg><use href="#pad"/></svg></button>
+        <button id="sound" aria-pressed="true" aria-label="音声" title="音声"><svg><use href="#audio"/></svg></button>
+        <button id="freeze" title="一時停止" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+        <button id="expand" title="全画面" aria-label="全画面"><svg><use href="#full"/></svg></button>
+      </div>
+      <div class="display">
+        <canvas width="160" height="144" tabindex="0" aria-label="ゲーム画面"></canvas>
+        <div id="cover"><span id="message" role="status">読み込み中…</span><button id="resume" hidden>プレイを再開</button></div>
+      </div>
+      <div class="controls" aria-label="操作ボタン">
+        <div class="cross">
+          <button data-key="up" aria-label="上"><svg><use href="#triangle"/></svg></button>
+          <button data-key="left" aria-label="左"><svg><use href="#triangle"/></svg></button>
+          <button data-key="right" aria-label="右"><svg><use href="#triangle"/></svg></button>
+          <button data-key="down" aria-label="下"><svg><use href="#triangle"/></svg></button>
+        </div>
+        <div class="system"><button data-key="select">SELECT</button><button data-key="start">START</button></div>
+        <div class="ab"><button data-key="B">B</button><button data-key="A">A</button></div>
+      </div>
+      <div class="hints"><span><kbd>矢印</kbd> 上レーン</span><span><kbd>X</kbd> A / 決定</span><span><kbd>Z</kbd> B / 戻る</span><span><kbd>Space</kbd> SELECT</span><span><kbd>Enter</kbd> START</span></div>
+      <div id="notice" role="status"></div>
+    </div>
+  </dialog>
+</body>
+</html>
